@@ -312,3 +312,14 @@ test("serve: a Host header that is not 127.0.0.1:<port> or localhost:<port> is r
     for (const bad of [`evil.example:${port}`, `evil.example`, `127.0.0.1:${port + 1}`, `127.0.0.1.evil.example:${port}`, `localhost.evil.example:${port}`, "127.0.0.1", ""]) assert.equal(await status(bad), 403, bad);
   } finally { server.close(); }
 });
+
+test("serve: a Host of [::1]:<port> is accepted, since ::1 is an allowed bind address", async () => {
+  const server = await serve({ getState: () => ({ at: "x", agents: [] }), port: 0 });
+  const port = server.address().port;
+  const status = (host) => new Promise((resolve, reject) => { const r = http.request({ host: "127.0.0.1", port, path: "/state.json", headers: { Host: host }, setHost: false }, (res) => { res.resume(); res.on("end", () => resolve(res.statusCode)); }); r.on("error", reject); r.end(); });
+  try {
+    assert.equal(await status(`[::1]:${port}`), 200);
+    assert.equal(await status(`[::1]:${port + 1}`), 403);
+    assert.equal(await status(`[::2]:${port}`), 403);
+  } finally { server.close(); }
+});
