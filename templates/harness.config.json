@@ -1,0 +1,18 @@
+{
+  "lead": { "names": ["lead"] },
+  "agents": [
+    { "name": "lead", "role": "leader" },
+    { "name": "builder", "role": "builder" },
+    { "name": "reviewer", "role": "reviewer" }
+  ],
+  "models": { "strong": "", "standard": "", "small": "" },
+  "watch": { "adapter": "claude-code", "stuckMinutes": 10 },
+  "improve": {
+    "on": false,
+    "idleMinutes": 5,
+    "cooldownMinutes": 60,
+    "maxOpen": 4,
+    "usage": { "required": false, "stopFiveHour": 80, "stopWeekly": 70 },
+    "lanes": ["builder", "reviewer"]
+  }
+}

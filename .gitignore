@@ -1,0 +1,8 @@
+node_modules/
+*.tmp
+# People's names for the privacy check, on each PC only (see README, "Privacy check")
+/privacy-local.json
+# What the tools write while they run in a harness
+state.json
+improve.json
+acks.json

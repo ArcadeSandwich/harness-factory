@@ -1,0 +1,21 @@
+{
+  "name": "harness-kit",
+  "version": "0.1.0",
+  "description": "Tools to set up a harness for a team of AI coding agents on any project: jobs, a review gate, improvement records, a handbook built from them, and an optional watcher. Works with Claude Code and Codex.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": {
+    "harness-init": "bin/init.js",
+    "harness-jobs": "bin/jobs.js",
+    "harness-improve": "bin/improve.js",
+    "harness-watch": "bin/watch.js"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=tap \"test/*.test.js\"",
+    "check": "node bin/check.js",
+    "check:ci": "node bin/check.js --no-names",
+    "build:agents": "node bin/agents.js build --root .",
+    "check:agents": "node bin/agents.js check --root ."
+  }
+}
