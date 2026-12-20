@@ -61,7 +61,7 @@ Gemini CLI reads `GEMINI.md`; Cursor reads `.cursor/rules/harness.mdc`; GitHub C
 | `roles/*.md` | One short role file each for leader, builder, reviewer, optimizer, researcher, librarian, each with its model tier. |
 | `agents/rules.md` | **The one source** of the rules every agent reads. |
 | `AGENTS.md`, `CLAUDE.md`, ... | Each chosen agent's own instruction file: a marked block built from `agents/rules.md`. Your own text in the file is never touched. |
-| `handbook/` | `records/` (what has been proven or rejected), `roles/` (the rules built from them), `models.md` (which model tier for which role), `README.md` (the index). |
+| `handbook/` | `records/` (what has been proven or rejected), `roles/` (the rules built from them), `models.md` (which model tier for which role), `lessons.md` (what the records teach when read together), `README.md` (the index). |
 | `harness/` | The tools, copied in, so the project is self-contained. |
 | `harness.config.json` | Your agents' names, the instruction files you use, model names per tier, the watcher and the self-improvement settings. |
 | `.harness/` | What `init` made, with hashes, so `--undo` can remove exactly that. |

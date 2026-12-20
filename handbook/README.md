@@ -26,3 +26,9 @@ What has made agents work better, and what has not. One record per lesson in `re
 | IMP-020 | Run chats on the PC that has the memory and the screen they need, and archive the idle ones | leader | idea, not tried | any-team |
 | IMP-021 | Pass a value that can be negative as name=value, so the argument parser does not read it as an option | shell, builder | seen here, not proven | any-team |
 | IMP-022 | Try a self-update in a temporary folder first, and take everything back after any error once the old program has let go | shell, builder | seen here, not proven | any-team |
+| IMP-024 | Try three cheaper and smoother ways to animate walking creatures, each with a small first test | animation, builder, optimizer | idea, not tried | any-team |
+| IMP-025 | Cut what each chat costs in tokens: wake inside the cache window, keep always-loaded files short, record tokens per job | leader, builder, reviewer, optimizer, researcher, librarian, chronicler, visual, animation, text, shell, audio | idea, not tried | any-team |
+| IMP-026 | Measure a changing scene in many short looks spread over time, not one long look | animation | proven by measurement | any-team |
+| IMP-027 | On a restart after an update, ask only for what is new and skip the checks of what did not change | shell | proven by measurement | any-team |
+| IMP-028 | Before a chat goes idle past the cache lifetime, hand over and start fresh while the cache is warm; do not ping a paused chat | leader, builder, reviewer, optimizer, researcher, librarian, chronicler, visual, animation, text, shell, audio | idea, not tried | any-team |
+| IMP-029 | Read all improvement records together now and then: group them, mark repeats and conflicts, and name what would move each idea | librarian, leader | idea, not tried | any-team |

@@ -5,6 +5,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const R = require("../lib/records");
+const { problemsIn } = require("../lib/privacy");
 
 const KIT = path.join(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(KIT, rel), "utf8").replace(/\r\n/g, "\n");
@@ -68,4 +69,34 @@ test("the Node version is the same in package.json, the README and the two instr
   assert.equal(eng, ">=22");
   assert.ok(read("README.md").includes("Node.js 22 or newer"));
   for (const f of ["AGENTS.md", "CLAUDE.md"]) assert.ok(read(f).includes("Node 22 or newer"), f);
+});
+
+test("handbook/lessons.md reads the records together: every IMP it names is in the kit, its counts are the records' own, and the ideas it lists are ideas", () => {
+  const md = read("handbook/lessons.md");
+  const records = R.loadAll(path.join(KIT, "handbook", "records")).map((r) => r.data);
+  const ids = new Set(records.map((d) => d.id));
+  const cited = [...new Set(md.match(/IMP-\d{3}/g) || [])];
+  assert.ok(cited.length >= 20, "it names the records it is built from");
+  for (const id of cited) assert.ok(ids.has(id), `${id} is named in the lessons but is not in handbook/records`);
+  const count = (proof) => records.filter((d) => d.proof === proof).length;
+  const part = "[^,(]*(?:\\([^)]*\\))?"; // a few words, and a bracket that may hold a comma
+  const m = new RegExp(`Written from (\\d+) improvement records[^:]*: (\\d+) proven${part}, (\\d+) seen${part}, (\\d+) ideas?${part}, (\\d+) rejected`).exec(md);
+  assert.ok(m, "the line that says how many records it is built from");
+  assert.deepEqual(m.slice(1).map(Number), [records.length, count("proven"), count("seen"), count("idea"), count("rejected")]);
+  // the table of ideas names only records that are still ideas
+  const table = md.slice(md.indexOf("### Ideas, and the one measurement"));
+  for (const row of table.split("\n").filter((l) => /^\| IMP-\d{3}/.test(l))) {
+    const id = /IMP-\d{3}/.exec(row)[0];
+    assert.equal(records.find((d) => d.id === id).proof, "idea", `${id} is in the table of ideas`);
+  }
+  // generic: no name of a machine, a person or a project, and no path or address (the privacy check of the whole kit says so too)
+  assert.deepEqual(problemsIn(md), []);
+  assert.ok(!/^---\n/.test(md), "no front matter of another library");
+});
+
+test("a project made by init gets handbook/lessons.md too", () => {
+  const S = require("../lib/scaffold");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "kit-lessons-"));
+  S.init(KIT, d);
+  assert.ok(fs.existsSync(path.join(d, "handbook", "lessons.md")));
 });
